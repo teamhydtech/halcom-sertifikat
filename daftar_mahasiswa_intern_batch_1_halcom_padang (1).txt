@@ -1,0 +1,46 @@
+DAFTAR MAHASISWA INTERN BATCH 1 HALCOM PADANG
+
+1. Nama    : Farhan Abdillah
+   NIM     : 2311081014
+   Prodi   : Teknologi Rekayasa Perangkat Lunak
+   Jurusan : Teknologi Informasi
+   Posisi  : Software Developer Intern
+
+2. Nama    : Yola Pebri Yeni
+   NIM     : 2311081040
+   Prodi   : Teknologi Rekayasa Perangkat Lunak
+   Jurusan : Teknologi Informasi
+   Posisi  : Software Developer Intern
+
+3. Nama    : Avriel Khairunnisa
+   NIM     : 2311082009
+   Prodi   : Teknologi Rekayasa Perangkat Lunak
+   Jurusan : Teknologi Informasi
+   Posisi  : UI/UX Designer Intern
+
+4. Nama    : Fazar Adi Putra
+   NIM     : 2311082016
+   Prodi   : Teknologi Rekayasa Perangkat Lunak
+   Jurusan : Teknologi Informasi
+   Posisi  : Software Developer Intern
+
+5. Nama    : Intan Ramadani
+   NIM     : 2311083006
+   Prodi   : Teknologi Rekayasa Perangkat Lunak
+   Jurusan : Teknologi Informasi
+   Posisi  : Software Developer Intern
+
+6. Nama    : Muhammad Afif Hasya Pratama
+   NIM     : 2311141012
+   Prodi   : Bisnis Digital
+   Jurusan : Administrasi Niaga
+   Posisi  : UI/UX Designer Intern
+
+7. Nama    : Belfa Jeni Ferli
+   NIM     : 2311142009
+   Prodi   : Bisnis Digital
+   Jurusan : Administrasi Niaga
+   Posisi  : Graphic Designer Intern
+
+Tanggal Masuk   : 03 Agustus 2026
+Tanggal Selesai : 18 Desember 2026

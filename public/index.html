@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verifikasi Sertifikat — Halcom</title>
+  <meta name="description" content="Verifikasi keaslian sertifikat magang, kerja, dan pelatihan yang diterbitkan Halcom Padang, Halcom Jakarta, dan Halcom Batam. Pindai QR Code atau masukkan ID / nomor sertifikat.">
+  <meta name="theme-color" content="#0B2E59">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='10'%20fill='%230B2E59'/%3E%3Cpath%20d='M13%2010v20M27%2010v20'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cpath%20d='M13%2020h14'%20fill='none'%20stroke='%235FA8FF'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Halcom — kembali ke halaman verifikasi">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="10" fill="#FFFFFF"/>
+          <path d="M12.5 10v20M27.5 10v20" fill="none" stroke="#0B2E59" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M12.5 20h15" fill="none" stroke="#1A73E8" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">HALCOM</span>
+          <span class="brand-sub">Sistem Verifikasi Sertifikat</span>
+        </span>
+      </a>
+
+      <span class="header-chip" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+          <path d="M12 3l7.5 3v5.4c0 4.6-3 8.3-7.5 9.6-4.5-1.3-7.5-5-7.5-9.6V6L12 3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M8.7 12.2l2.3 2.3 4.4-4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Sertifikat Digital
+      </span>
+    </div>
+  </header>
+
+  <main id="konten" class="container main">
+    <noscript>
+      <p class="noscript">Halaman ini membutuhkan JavaScript untuk memeriksa data sertifikat. Aktifkan JavaScript di browser Anda, lalu muat ulang halaman ini.</p>
+    </noscript>
+
+    <!-- Hasil verifikasi dirender oleh app.js sesuai parameter ?id= pada URL -->
+    <section id="result" class="result" aria-live="polite" aria-busy="true"></section>
+
+    <!-- Kotak pencarian manual: tampil saat tidak ada ?id=, saat ID tidak ditemukan,
+         dan sebagai "Verifikasi Sertifikat Lain" setelah sertifikat valid ditampilkan -->
+    <section id="search-panel" class="search-panel" aria-labelledby="search-title" hidden>
+      <h2 id="search-title" class="search-title" hidden>Verifikasi Sertifikat Lain</h2>
+      <form id="search-form" class="search-form" novalidate>
+        <label class="field-label" for="cert-input">Cari berdasarkan ID atau Nomor Sertifikat</label>
+        <div class="search-row">
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M15.8 15.8L20.5 20.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+            <input id="cert-input" class="input" name="id" type="text" placeholder="Contoh: 024-HC-PDG-XII-2026 / 001-HIS-BTM-XII-2026"
+                   autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120"
+                   enterkeyhint="search" aria-describedby="search-hint">
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <span>Verifikasi</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M5 12h13M12.5 6.5L18 12l-5.5 5.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <p id="search-hint" class="search-hint">
+          Ketik <strong>ID sertifikat</strong> (contoh: 024-HC-PDG-XII-2026) atau <strong>nomor sertifikat</strong> (contoh: 024/HC-PDG/MG/XII/2026). Format <code>MG</code> lama dan <code>INT</code> baru sama-sama dikenali.
+        </p>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- Panduan singkat: hanya tampil saat belum ada ?id= di URL (mode idle) -->
+    <section id="how-to" class="how" aria-labelledby="how-title" hidden>
+      <h2 id="how-title" class="how-title">Cara Verifikasi</h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">1</span>
+          <div class="step-body">
+            <p class="step-title">Pindai QR Code</p>
+            <p class="step-text">Arahkan kamera HP ke QR Code pada sertifikat, atau buka tautan verifikasi yang tertera.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">2</span>
+          <div class="step-body">
+            <p class="step-title">ID terbaca otomatis</p>
+            <p class="step-text">Halaman ini mencocokkan ID sertifikat dengan database resmi Halcom Padang, Jakarta, dan Batam.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">3</span>
+          <div class="step-body">
+            <p class="step-title">Cocokkan data penerima</p>
+            <p class="step-text">Pastikan nama, nomor sertifikat, tipe sertifikat, posisi (bila ada), dan periode sesuai dengan dokumen Anda.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Halcom Padang. Sistem Verifikasi Sertifikat Digital.</p>
+    </div>
+  </footer>
+</body>
+</html>

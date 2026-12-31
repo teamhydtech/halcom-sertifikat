@@ -1,0 +1,17 @@
+# Render Blueprint - deploy otomatis ke render.com
+# Cara pakai: push repo ini ke GitHub lalu hubungkan ke Render > New > Blueprint.
+services:
+  - type: web
+    name: halcom-sertifikat
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py --host 0.0.0.0
+    healthCheckPath: /api/health
+    envVars:
+      # WAJIB diisi dari dashboard Render (Environment > Secret Files/Values):
+      #   HALCOM_ADMIN_PASSWORD = password kuat untuk panel admin & API
+      - key: HALCOM_ADMIN_PASSWORD
+        sync: false
+      - key: HALCOM_ADMIN_USER
+        value: admin

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel Admin — Sertifikat Halcom</title>
+  <meta name="description" content="Panel admin penerbitan sertifikat magang, kerja, dan pelatihan Halcom Padang, Jakarta, dan Batam.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B2E59">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='10'%20fill='%230B2E59'/%3E%3Cpath%20d='M13%2010v20M27%2010v20'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cpath%20d='M13%2020h14'%20fill='none'%20stroke='%235FA8FF'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header admin-header">
+    <div class="container header-inner">
+      <a class="brand" href="./admin.html" aria-label="Panel Admin Halcom">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="10" fill="#FFFFFF"/>
+          <path d="M12.5 10v20M27.5 10v20" fill="none" stroke="#0B2E59" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M12.5 20h15" fill="none" stroke="#1A73E8" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">HALCOM <em>ADMIN</em></span>
+          <span class="brand-sub">Sertifikat Digital</span>
+        </span>
+      </a>
+
+      <nav class="admin-nav" aria-label="Navigasi panel admin">
+        <button type="button" class="admin-nav-item is-active" id="nav-issue" data-view="issue" aria-current="page">Issue</button>
+        <button type="button" class="admin-nav-item" id="nav-archive" data-view="archive">Archive</button>
+        <button type="button" class="admin-nav-item" id="nav-settings" data-view="settings">Settings</button>
+      </nav>
+
+      <a class="admin-top-link" href="./" aria-label="Buka halaman verifikasi sertifikat">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M12 3l7.5 3v5.4c0 4.6-3 8.3-7.5 9.6-4.5-1.3-7.5-5-7.5-9.6V6L12 3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M8.7 12.2l2.3 2.3 4.4-4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Verify</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="konten" class="container admin-main">
+    <noscript>
+      <p class="noscript">Panel admin membutuhkan JavaScript. Aktifkan JavaScript di browser Anda, lalu muat ulang halaman ini.</p>
+    </noscript>
+
+    <!-- ============================== VIEW: ISSUE ============================== -->
+    <div id="view-issue" class="admin-view" data-view="issue">
+      <div class="admin-intro">
+        <p class="eyebrow">Issue</p>
+        <h1 class="admin-title">Terbitkan Sertifikat</h1>
+        <p class="admin-lead">Pilih tipe sertifikat, isi field esensial, dan nomor urut dibuat otomatis. Counter dihitung terpisah untuk setiap cabang dan tipe.</p>
+      </div>
+
+      <section class="admin-card editor-card" aria-labelledby="editor-title">
+        <h2 id="editor-title" class="sr-only">Form Penerbitan Sertifikat</h2>
+
+        <div class="issue-head">
+          <div class="type-segment" role="radiogroup" aria-label="Tipe sertifikat">
+            <label class="segment is-active" for="type-int" data-type-option="internship">
+              <input type="radio" name="certificate_type" id="type-int" value="internship" checked>
+              <span class="segment-code">INT</span>
+              <span class="segment-label">Internship</span>
+            </label>
+            <label class="segment" for="type-emp" data-type-option="employment">
+              <input type="radio" name="certificate_type" id="type-emp" value="employment">
+              <span class="segment-code">EMP</span>
+              <span class="segment-label">Employment</span>
+            </label>
+            <label class="segment" for="type-trn" data-type-option="training">
+              <input type="radio" name="certificate_type" id="type-trn" value="training">
+              <span class="segment-code">TRN</span>
+              <span class="segment-label">Training</span>
+            </label>
+          </div>
+          <button type="button" class="btn btn-secondary btn-bulk" id="btn-bulk" aria-expanded="false" aria-controls="bulk-panel">Bulk CSV/XLSX</button>
+        </div>
+
+        <!-- Bulk import (progressive disclosure) -->
+        <div id="bulk-panel" class="bulk-panel" hidden>
+          <div class="bulk-head">
+            <div>
+              <h2 class="bulk-title">Import Massal CSV / XLSX</h2>
+              <p class="bulk-lead">Tipe aktif dipakai sebagai default; kolom <code>certificate_type</code> dapat menimpa tipe per baris.</p>
+            </div>
+          </div>
+          <form id="mass-form" class="form-grid" novalidate>
+            <div class="form-field">
+              <label class="field-label" for="mass-cabang">Cabang</label>
+              <select id="mass-cabang" name="cabang" class="control" required>
+                <option value="">Memuat cabang…</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="mass-tanggal">Tanggal Terbit (fallback)</label>
+              <input id="mass-tanggal" name="tanggal_terbit" type="date" class="control" required>
+            </div>
+            <div class="form-field form-field--full">
+              <label class="field-label" for="mass-jenis">Program / Jenis (default)</label>
+              <input id="mass-jenis" name="jenis" type="text" class="control" value="Internship Program" maxlength="120" autocomplete="off">
+            </div>
+            <div class="form-field form-field--full">
+              <label class="field-label" for="mass-file">File Peserta (CSV / XLSX)</label>
+              <input id="mass-file" name="file" type="file" class="file-input" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required aria-describedby="mass-file-hint">
+              <p id="mass-file-hint" class="field-hint">
+                Kolom wajib: <strong>nama</strong>. Kolom opsional: <code>certificate_type</code> (<code>internship</code>/<code>employment</code>/<code>training</code>), <code>jenis</code>, <code>posisi</code>, <code>divisi</code>, <code>durasi</code>, <code>jam</code>, <code>location_include_entity</code>, <code>periode_mulai</code>, <code>periode_selesai</code>, <code>tanggal_terbit</code>, <code>penandatangan</code>, <code>instansi</code>, <code>status</code>.
+                Baris tanpa tanggal terbit memakai tanggal fallback. Maksimal 500 baris per upload.
+              </p>
+              <p class="template-row">
+                <a class="text-link" id="template-link" href="/api/template?certificate_type=internship" download>Unduh Template CSV</a>
+                <span>Contoh tanggal: <code class="tnum">2026-12-18</code>, <code class="tnum">18/12/2026</code>, atau <code class="tnum">18 Desember 2026</code>.</span>
+              </p>
+            </div>
+            <div class="form-actions form-field--full">
+              <button type="submit" class="btn btn-primary" id="mass-submit"><span>Upload &amp; Proses</span></button>
+            </div>
+          </form>
+          <div id="mass-feedback" class="feedback" role="status" hidden></div>
+          <div id="mass-result" class="mass-result" hidden></div>
+        </div>
+
+        <div class="editor-grid">
+          <form id="single-form" class="form-grid" novalidate>
+            <div class="form-field">
+              <label class="field-label" for="single-cabang">Cabang</label>
+              <select id="single-cabang" name="cabang" class="control" required>
+                <option value="">Memuat cabang…</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="single-tanggal">Tanggal Terbit</label>
+              <input id="single-tanggal" name="tanggal_terbit" type="date" class="control tnum" required>
+            </div>
+            <div class="form-field form-field--full">
+              <label class="field-label" for="single-nama">Nama Penerima</label>
+              <input id="single-nama" name="nama" type="text" class="control" placeholder="Nama lengkap sesuai sertifikat" maxlength="100" autocomplete="off" required>
+            </div>
+
+            <!-- Internship & Training: program / jenis -->
+            <div class="form-field form-field--full" data-type-field="internship training">
+              <label class="field-label" for="single-jenis" id="single-jenis-label">Program / Jenis</label>
+              <input id="single-jenis" name="jenis" type="text" class="control" value="Internship Program" maxlength="120" autocomplete="off" required>
+            </div>
+
+            <!-- Internship & Employment: posisi / jabatan -->
+            <div class="form-field form-field--full" data-type-field="internship employment">
+              <label class="field-label" for="single-posisi" id="single-posisi-label">Posisi (opsional)</label>
+              <input id="single-posisi" name="posisi" type="text" class="control" placeholder="Contoh: Web Developer Intern" maxlength="100" autocomplete="off">
+              <p class="field-hint" id="single-posisi-hint">Kosongkan bila tidak ditampilkan. Maks. 100 karakter.</p>
+            </div>
+
+            <!-- Employment: divisi -->
+            <div class="form-field" data-type-field="employment">
+              <label class="field-label" for="single-divisi">Divisi</label>
+              <input id="single-divisi" name="divisi" type="text" class="control" placeholder="Contoh: Engineering" maxlength="100" autocomplete="off">
+            </div>
+
+            <!-- Training: durasi & jam -->
+            <div class="form-field" data-type-field="training">
+              <label class="field-label" for="single-durasi">Durasi</label>
+              <input id="single-durasi" name="durasi" type="text" class="control" placeholder="Contoh: 5 Days / 2 Weeks" maxlength="60" autocomplete="off" required>
+            </div>
+            <div class="form-field" data-type-field="training">
+              <label class="field-label" for="single-jam">Jumlah Jam</label>
+              <input id="single-jam" name="jam" type="number" class="control tnum" min="0" max="9999" step="0.5" inputmode="decimal" placeholder="Contoh: 40">
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="single-mulai" id="single-mulai-label">Periode Mulai</label>
+              <input id="single-mulai" name="periode_mulai" type="date" class="control tnum" required>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="single-selesai" id="single-selesai-label">Periode Selesai</label>
+              <input id="single-selesai" name="periode_selesai" type="date" class="control tnum" required>
+            </div>
+
+            <details class="advanced form-field--full" id="issue-advanced">
+              <summary>Format Location &amp; Status <span class="advanced-note">Override opsional</span></summary>
+              <div class="advanced-body form-grid">
+                <div class="form-field form-field--full">
+                  <label class="field-label" for="single-location-format">Format Location</label>
+                  <select id="single-location-format" name="location_include_entity" class="control">
+                    <option value="">Default cabang</option>
+                    <option value="false">Cabang saja</option>
+                    <option value="true">Cabang + PT</option>
+                  </select>
+                  <p class="field-hint" id="single-location-hint">Default mengikuti tab Settings.</p>
+                </div>
+                <div class="form-field form-field--full">
+                  <label class="field-label" for="single-status">Status</label>
+                  <select id="single-status" name="status" class="control">
+                    <option value="VALID">VALID</option>
+                    <option value="DICABUT">DICABUT</option>
+                    <option value="KEDALUWARSA">KEDALUWARSA</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+
+            <div class="form-actions form-field--full">
+              <button type="submit" class="btn btn-primary" id="single-submit"><span>Terbitkan Sertifikat</span></button>
+              <button type="reset" class="btn btn-secondary" id="single-reset">Reset Form</button>
+            </div>
+          </form>
+
+          <aside class="preview-card sticky-panel" aria-live="polite">
+            <p class="preview-kicker">Next Number</p>
+            <p class="preview-id tnum" id="single-preview-id">—</p>
+            <p class="preview-nomor tnum" id="single-preview-nomor">—</p>
+            <p class="preview-type" id="single-preview-type">INT · Internship</p>
+            <dl class="preview-meta">
+              <div class="preview-meta-item">
+                <dt>Cabang</dt>
+                <dd id="single-preview-cabang">—</dd>
+              </div>
+              <div class="preview-meta-item">
+                <dt>Kota &amp; Tanggal</dt>
+                <dd id="single-preview-kota" class="tnum">—</dd>
+              </div>
+              <div class="preview-meta-item">
+                <dt>Entitas PT</dt>
+                <dd id="single-preview-entitas">—</dd>
+              </div>
+              <div class="preview-meta-item">
+                <dt>Location aktif</dt>
+                <dd><span id="single-preview-location">—</span><span class="location-mode" id="single-preview-location-mode">—</span></dd>
+              </div>
+            </dl>
+            <p class="preview-hint" id="single-preview-hint">Pilih cabang, tipe, dan tanggal terbit untuk melihat nomor berikutnya.</p>
+            <div id="single-feedback" class="feedback last-result" role="status" hidden></div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================== VIEW: ARCHIVE ============================== -->
+    <div id="view-archive" class="admin-view" data-view="archive" hidden>
+      <div class="admin-intro">
+        <p class="eyebrow">Archive</p>
+        <h1 class="admin-title">Arsip Sertifikat</h1>
+        <p class="admin-lead">Telusuri sertifikat yang sudah diterbitkan, filter berdasarkan cabang dan tipe, lalu unduh gambar PNG atau ZIP.</p>
+      </div>
+
+      <section class="admin-card list-card" aria-labelledby="list-title">
+        <div class="list-head">
+          <div>
+            <h2 id="list-title" class="section-title">Daftar Sertifikat</h2>
+          </div>
+          <p class="list-count tnum" id="list-count" role="status">Memuat data…</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="form-field toolbar-field">
+            <label class="field-label" for="filter-cabang">Cabang</label>
+            <select id="filter-cabang" class="control">
+              <option value="semua">Semua Cabang</option>
+            </select>
+          </div>
+          <div class="form-field toolbar-field">
+            <label class="field-label" for="filter-type">Tipe</label>
+            <select id="filter-type" class="control">
+              <option value="semua">Semua Tipe</option>
+              <option value="internship">INT · Internship</option>
+              <option value="employment">EMP · Employment</option>
+              <option value="training">TRN · Training</option>
+            </select>
+          </div>
+          <div class="form-field toolbar-field toolbar-search">
+            <label class="field-label" for="filter-search">Cari</label>
+            <input id="filter-search" type="search" class="control" placeholder="Nama, ID, atau nomor sertifikat" autocomplete="off">
+          </div>
+          <button type="button" class="btn btn-primary btn-generate" id="btn-generate"><span>Generate PNG / ZIP</span></button>
+        </div>
+
+        <div id="generate-result" class="generate-result" role="status" hidden></div>
+
+        <div class="table-wrap">
+          <table class="cert-table" id="cert-table">
+            <caption class="sr-only">Daftar sertifikat per cabang dan tipe</caption>
+            <thead>
+              <tr>
+                <th scope="col">No</th>
+                <th scope="col">Tipe</th>
+                <th scope="col">ID Sertifikat</th>
+                <th scope="col">Nomor Sertifikat</th>
+                <th scope="col">Nama Penerima</th>
+                <th scope="col">Cabang</th>
+                <th scope="col">Tanggal Terbit</th>
+                <th scope="col">Status</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cert-tbody">
+              <tr><td colspan="9" class="table-empty">Memuat data sertifikat…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="list-feedback" class="feedback" role="alert" hidden></div>
+      </section>
+    </div>
+
+    <!-- ============================== VIEW: SETTINGS ============================== -->
+    <div id="view-settings" class="admin-view" data-view="settings" hidden>
+      <div class="admin-intro">
+        <p class="eyebrow">Settings</p>
+        <h1 class="admin-title">Pengaturan</h1>
+        <p class="admin-lead">Atur tampilan baris Location tiap cabang dan teks di bawah QR Code. Perubahan langsung dipakai saat membuat gambar dan disinkronkan ke halaman verifikasi.</p>
+      </div>
+
+      <section class="admin-card settings-card" aria-labelledby="settings-title">
+        <div class="settings-head">
+          <div>
+            <h2 id="settings-title" class="section-title">Pengaturan Cabang &amp; QR Code</h2>
+          </div>
+          <p class="settings-lead">Toggle <strong>PT</strong> menentukan apakah baris <strong>Location</strong> menampilkan nama cabang saja atau nama cabang beserta entitas PT.</p>
+        </div>
+
+        <form id="settings-form" class="settings-form" novalidate>
+          <div class="settings-grid">
+            <fieldset class="settings-branch-group">
+              <legend class="field-label">Tampilkan PT di baris Location</legend>
+              <label class="toggle-row" for="setting-padang-entity">
+                <input type="checkbox" id="setting-padang-entity" data-branch="padang">
+                <span class="toggle-ui" aria-hidden="true"></span>
+                <span class="toggle-copy">
+                  <strong>Halcom Padang</strong>
+                  <span id="setting-padang-preview">Cabang saja</span>
+                </span>
+              </label>
+              <label class="toggle-row" for="setting-jakarta-entity">
+                <input type="checkbox" id="setting-jakarta-entity" data-branch="jakarta">
+                <span class="toggle-ui" aria-hidden="true"></span>
+                <span class="toggle-copy">
+                  <strong>Halcom Jakarta</strong>
+                  <span id="setting-jakarta-preview">Cabang saja</span>
+                </span>
+              </label>
+              <label class="toggle-row" for="setting-batam-entity">
+                <input type="checkbox" id="setting-batam-entity" data-branch="batam">
+                <span class="toggle-ui" aria-hidden="true"></span>
+                <span class="toggle-copy">
+                  <strong>Halcom Batam</strong>
+                  <span id="setting-batam-preview">Cabang saja</span>
+                </span>
+              </label>
+            </fieldset>
+
+            <div class="form-field settings-caption-field">
+              <label class="field-label" for="setting-qr-caption">Teks di Bawah QR Code</label>
+              <input id="setting-qr-caption" name="qr_caption" type="text" class="control" maxlength="60" autocomplete="off" placeholder="SCAN TO VERIFY" aria-describedby="setting-qr-caption-hint">
+              <p id="setting-qr-caption-hint" class="field-hint">Default <code>SCAN TO VERIFY</code>. Boleh diganti atau dikosongkan agar QR tampil polos tanpa teks.</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="settings-submit"><span>Simpan Pengaturan</span></button>
+          </div>
+        </form>
+        <div id="settings-feedback" class="feedback" role="status" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">Panel Admin Sertifikat Digital &mdash; Halcom Padang, Jakarta, Batam</p>
+    </div>
+  </footer>
+</body>
+</html>

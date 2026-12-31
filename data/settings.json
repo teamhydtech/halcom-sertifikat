@@ -1,0 +1,14 @@
+{
+  "branches": {
+    "padang": {
+      "location_include_entity": false
+    },
+    "jakarta": {
+      "location_include_entity": false
+    },
+    "batam": {
+      "location_include_entity": false
+    }
+  },
+  "qr_caption": "SCAN TO VERIFY"
+}
