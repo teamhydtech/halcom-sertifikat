@@ -30,7 +30,7 @@ from qrcode.constants import ERROR_CORRECT_H
 # GANTI dengan domain final sebelum QR dicetak/dibagikan. ID sertifikat otomatis
 # ditambahkan di belakangnya, contoh:
 #   https://verify.halcompadang.com/?id=024-HC-PDG-XII-2026
-BASE_URL = "https://verify.halcompadang.com/?id="
+BASE_URL = "https://teamhydtech.github.io/halcom-sertifikat/?id="
 
 # Ukuran & kualitas QR: modul besar (box_size=10) + koreksi error tingkat H
 # (tahan hingga ~30% bagian QR tertutup/rusak) + border 2 modul.

@@ -138,7 +138,7 @@ CERT_OUTPUT_DIR = ROOT_DIR / "output_sertifikat"
 
 # URL verifikasi yang ditanam di QR Code gambar sertifikat.
 # Samakan dengan BASE_URL di scripts/generate_qr.py sebelum dicetak.
-BASE_URL = "https://verify.halcompadang.com/?id="
+BASE_URL = "https://teamhydtech.github.io/halcom-sertifikat/?id="
 
 DEFAULT_JENIS = "Internship Program"
 DEFAULT_QR_CAPTION = "SCAN TO VERIFY"

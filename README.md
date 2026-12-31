@@ -3,10 +3,10 @@
 Situs verifikasi sertifikat berbasis **web statis** (HTML, CSS, JavaScript murni tanpa framework) + **panel admin** dan **server Python** untuk menerbitkan tiga tipe sertifikat (**Internship / Employment / Training**) di tiga cabang, import peserta massal (CSV/Excel), serta membuat gambar sertifikat dan QR Code. Setiap sertifikat mengarah ke halaman verifikasi dengan format:
 
 ```
-https://verify.halcompadang.com/?id=024-HC-PDG-XII-2026
-https://verify.halcompadang.com/?id=034-HC-PDG-INT-XII-2026
-https://verify.halcompadang.com/?id=001-HC-PDG-EMP-XII-2026
-https://verify.halcompadang.com/?id=001-HC-PDG-TRN-XII-2026
+https://teamhydtech.github.io/halcom-sertifikat/?id=024-HC-PDG-XII-2026
+https://teamhydtech.github.io/halcom-sertifikat/?id=034-HC-PDG-INT-XII-2026
+https://teamhydtech.github.io/halcom-sertifikat/?id=001-HC-PDG-EMP-XII-2026
+https://teamhydtech.github.io/halcom-sertifikat/?id=001-HC-PDG-TRN-XII-2026
 ```
 
 ## Tipe Sertifikat
@@ -152,7 +152,7 @@ Tata letak **Internship** (sama seperti sebelumnya, semua koordinat di `LAYOUT_C
 - **Nama penerima**: bold `#0B2E59`, rata kiri di atas garis; font menyusut otomatis, maksimal 2 baris.
 - **Blok detail**: layout 4 baris (`Program`, `Period`, `Location`, `Address`) bila `posisi` kosong; layout 5 baris (`Program`, `Position`, `Period`, `Location`, `Address`) bila `posisi` terisi. Semua titik dua memakai satu kolom X (`colon_x = 575`), baris dinamis dirapatkan, dan teks panjang menyusut otomatis. `Location` dan `Address` word-wrap maksimal 2 baris.
 - **Tanggal terbit**: format Inggris `December 18, 2026` di atas garis `DATE`; di bawah label `DATE` ditulis `{nama_cabang}` dan `{entitas}`.
-- **QR verifikasi**: blok tanda tangan lama ditutup putih; QR Code 294 px (termasuk quiet zone putih 4 modul, tanpa bingkai/kartu abu) ditempatkan di kanan bawah (`top: 1202`, `max_bottom: 1566`) dengan caption default `SCAN TO VERIFY` di bawahnya (dapat diubah/dikosongkan). QR berisi `https://verify.halcompadang.com/?id={id}`.
+- **QR verifikasi**: blok tanda tangan lama ditutup putih; QR Code 294 px (termasuk quiet zone putih 4 modul, tanpa bingkai/kartu abu) ditempatkan di kanan bawah (`top: 1202`, `max_bottom: 1566`) dengan caption default `SCAN TO VERIFY` di bawahnya (dapat diubah/dikosongkan). QR berisi `https://teamhydtech.github.io/halcom-sertifikat/?id={id}`.
 
 Tata letak **Employment** (`EMPLOYMENT_LAYOUT`) dan **Training** (`TRAINING_LAYOUT`) memakai kalibrasi vertikal dan blok QR yang sama, dengan blok detail digambar ulang secara dinamis (label + titik dua + nilai, baris otomatis dirapatkan dalam batas `top_limit 918` .. `bottom_limit 1222`, font minimal 12 px):
 
@@ -305,7 +305,7 @@ python scripts/generate_qr.py
 Sebelum mencetak, ganti `BASE_URL` di bagian atas `scripts/generate_qr.py` bila domain final berbeda:
 
 ```python
-BASE_URL = "https://verify.halcompadang.com/?id="
+BASE_URL = "https://teamhydtech.github.io/halcom-sertifikat/?id="
 ```
 
 Yang dilakukan script:
